@@ -1,0 +1,114 @@
+# Sports News IT - Configurazione fonti
+# --
+# Fonti RSS per notizie di calcio e basket italiani ed europei
+
+sources:
+  # --- CALCIO ITALIANO ---
+  - name: "Gazzetta dello Sport - Calcio"
+    url: "https://www.gazzetta.it/rss/calcio.xml"
+    type: rss
+    weight: 1.5
+
+  - name: "Corriere dello Sport"
+    url: "https://www.corrieredellosport.it/rss/calcio.xml"
+    type: rss
+    weight: 1.5
+
+  - name: "Tuttosport"
+    url: "https://www.tuttosport.com/rss/calcio.xml"
+    type: rss
+    weight: 1.2
+
+  - name: "Sky Sport - Calcio"
+    url: "https://sport.sky.it/rss/calcio.xml"
+    type: rss
+    weight: 1.4
+
+  - name: "Sport Mediaset - Calcio"
+    url: "https://www.sportmediaset.mediaset.it/calcio/rss.xml"
+    type: rss
+    weight: 1.3
+
+  # --- SERIE A ---
+  - name: "Serie A News"
+    url: "https://www.legaseriea.it/it/rss/news"
+    type: rss
+    weight: 1.4
+
+  # --- CALCIO ESTERO ---
+  - name: "BBC Football"
+    url: "http://feeds.bbci.co.uk/sport/football/rss.xml"
+    type: rss
+    weight: 1.0
+
+  - name: "ESPN Soccer"
+    url: "https://www.espn.com/espn/rss/soccer/news"
+    type: rss
+    weight: 1.0
+
+  # --- BASKET ITALIA ---
+  - name: "Gazzetta dello Sport - Basket"
+    url: "https://www.gazzetta.it/rss/basket.xml"
+    type: rss
+    weight: 1.5
+
+  - name: "Basket Magazine"
+    url: "https://www.basketmagazine.it/rss/"
+    type: rss
+    weight: 1.3
+
+  - name: "Sportando Basket"
+    url: "https://www.sportando.net/rss.xml"
+    type: rss
+    weight: 1.4
+
+  # --- NBA ---
+  - name: "NBA Official"
+    url: "https://www.nba.com/feeds/news.rss"
+    type: rss
+    weight: 1.2
+
+  - name: "Eurohoops"
+    url: "https://www.eurohoops.net/en/feed/"
+    type: rss
+    weight: 1.3
+
+  # --- ALTRO ---
+  - name: "Calciomercato.com"
+    url: "https://www.calciomercato.com/rss/notizie.xml"
+    type: rss
+    weight: 1.2
+
+
+# --- FILTRAGGIO ---
+filtering:
+  # Soglia minima per pubblicare (0-1)
+  min_relevance_score: 0.55
+  
+  # Ore di validità articoli
+  max_age_hours: 24
+  
+  # Keyword che aumentano il punteggio
+  keywords_boost:
+    ["squadra", "allenatore", "contratto", "mercato", "lesione",
+     "infortunio", "gol", "calcio", "basket", "serie a",
+     "champions", "mondiale", "nba", "eurolega", "playoff",
+     "inter", "milan", "juventus", "napoli", "roma",
+     "virtus", "milano", "bologna"]
+  
+  # Keyword che escludono l'articolo
+  keywords_exclude:
+    ["ciclismo", "tennis", "formula 1", "motori", "pallavolo",
+     "rugby", "nuoto", "atletica"]
+
+
+# --- TRADUZIONE ---
+translation:
+  style_prompt: "Scrivi come un giornalista sportivo italiano. Sii preciso, usa la terminologia corretta ma mantieni stile coinvolgente. Traduci i termini sportivi in italiano."
+
+
+# --- WORDPRESS ---
+wordpress:
+  url: "https://tuosito.wordpress.com"
+  username: "tuo_username"
+  app_password: "xxxx xxxx xxxx xxxx"  # Usa WordPress Application Passwords
